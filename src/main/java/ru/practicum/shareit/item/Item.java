@@ -1,7 +1,9 @@
-package ru.practicum.shareit.item.model;
+package ru.practicum.shareit.item;
 
 import jakarta.persistence.*;
 import lombok.*;
+import ru.practicum.shareit.request.ItemRequest;
+import ru.practicum.shareit.user.User;
 
 /**
  * TODO Sprint add-controllers.
@@ -21,10 +23,8 @@ public class Item {
     private Boolean available;
 
     @ManyToOne
-    @Column(name = "owner_id")
-    private Long owner;
+    private User owner;
 
     @ManyToOne
-    @Column(name = "request_id")
-    private Long request;
+    private ItemRequest request;
 }

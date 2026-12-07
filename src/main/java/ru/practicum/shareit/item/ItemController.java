@@ -5,7 +5,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import ru.practicum.shareit.ValidationGroups;
-import ru.practicum.shareit.item.dto.ItemDto;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +38,7 @@ public class ItemController {
     public ItemDto addItem(
             @RequestBody @Validated(ValidationGroups.CreateGroup.class) ItemDto item,
             @RequestHeader("X-Sharer-User-Id") Long userId) {
+        System.out.println(userId);
         return service.addItem(item, userId);
     }
 

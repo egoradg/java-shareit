@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS requests (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     description varchar(400),
     requestor_id BIGINT,
-    registration_date TIMESTAMP,
+    created TIMESTAMP,
     CONSTRAINT fk_requests_to_users FOREIGN KEY(requestor_id) REFERENCES users(id) ON DELETE CASCADE
 );
 

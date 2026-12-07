@@ -16,14 +16,14 @@ public class BookingMapper {
     }
 
     public static Booking toBooking(BookingDto bookingDto) {
-        return new Booking(
-                bookingDto.getId(),
-                bookingDto.getStart(),
-                bookingDto.getEnd(),
-                bookingDto.getItem(),
-                bookingDto.getBooker(),
-                bookingDto.getBookingStatus(),
-                bookingDto.getReview()
-        );
+        Booking booking = new Booking();
+        booking.setId(bookingDto.getId());
+        booking.setStart(bookingDto.getStart());
+        booking.setEnd(bookingDto.getEnd());
+        booking.setItem(bookingDto.getItem());
+        booking.setBooker(bookingDto.getBooker());
+        booking.setBookingStatus(bookingDto.getBookingStatus());
+        booking.setReview(bookingDto.getReview());
+        return booking;
     }
 }

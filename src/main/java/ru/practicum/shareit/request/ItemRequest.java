@@ -2,6 +2,7 @@ package ru.practicum.shareit.request;
 
 import jakarta.persistence.*;
 import lombok.*;
+import ru.practicum.shareit.user.User;
 
 import java.time.LocalDateTime;
 
@@ -18,9 +19,8 @@ public class ItemRequest {
 
     private String description;
 
-    @ManyToOne
-    @Column(name = "requestor_id")
-    private long requestor;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User requestor;
 
     private LocalDateTime created;
 }

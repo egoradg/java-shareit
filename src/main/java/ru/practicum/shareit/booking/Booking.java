@@ -2,6 +2,8 @@ package ru.practicum.shareit.booking;
 
 import jakarta.persistence.*;
 import lombok.*;
+import ru.practicum.shareit.item.Item;
+import ru.practicum.shareit.user.User;
 
 import java.time.LocalDateTime;
 
@@ -22,13 +24,11 @@ public class Booking {
     @Column(name = "end_date_time")
     private LocalDateTime end;
 
-    @ManyToOne
-    @Column(name = "item_id")
-    private Long item;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Item item;
 
-    @ManyToOne
-    @Column(name = "booker_id")
-    private Long booker;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User booker;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "booking_status")

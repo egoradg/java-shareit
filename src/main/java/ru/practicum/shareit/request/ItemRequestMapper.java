@@ -13,11 +13,11 @@ public class ItemRequestMapper {
     }
 
     public static ItemRequest toItemRequest(ItemRequestDto dto) {
-        return new ItemRequest(
-                dto.getId(),
-                dto.getDescription(),
-                dto.getRequestor(),
-                dto.getCreated()
-        );
+        ItemRequest request = new ItemRequest();
+                request.setId(dto.getId());
+                request.setDescription(dto.getDescription());
+                request.setRequestor(dto.getRequestor());
+                request.setCreated(dto.getCreated());
+        return request;
     }
 }

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 import ru.practicum.shareit.booking.dto.BookingDto;
 import ru.practicum.shareit.exception.BadArgumentException;
 import ru.practicum.shareit.item.ItemService;
-import ru.practicum.shareit.item.dto.ItemDto;
+import ru.practicum.shareit.item.ItemDto;
 import ru.practicum.shareit.user.UserService;
 
 import java.util.List;
@@ -47,7 +47,7 @@ public class BookingServiceImpl implements BookingService {
     public BookingDto update(Long bookingId, Long userId, BookingDto newBooking) {
         userService.findById(userId);
         Booking oldBooking = repo.findById(bookingId);
-        if (oldBooking.getBooker() != userId)
+        if (oldBooking.getBooker().getId() != userId)
             throw new BadArgumentException("Только владелец может изменять своё бронирование");
 
         if (newBooking.getStart() != null)
@@ -65,9 +65,9 @@ public class BookingServiceImpl implements BookingService {
     public BookingDto confirmStatus(Long bookingId, Long userId, Boolean approve, String review) {
         userService.findById(userId);
         Booking oldBooking = repo.findById(bookingId);
-        ItemDto item = itemService.getItemById(oldBooking.getItem());
+        ItemDto item = itemService.getItemById(oldBooking.getItem().getId());
         BookingStatus status = oldBooking.getBookingStatus();
-        if (userId == oldBooking.getBooker() && oldBooking.getBookingStatus() == BookingStatus.WAITING) {
+        if (userId == oldBooking.getBooker().getId() && oldBooking.getBookingStatus() == BookingStatus.WAITING) {
 
             status = BookingStatus.CANCELED;
         } else if (item.getOwner().equals(userId)) {

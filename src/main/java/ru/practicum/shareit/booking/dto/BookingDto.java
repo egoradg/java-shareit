@@ -8,6 +8,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import ru.practicum.shareit.ValidationGroups;
 import ru.practicum.shareit.booking.BookingStatus;
+import ru.practicum.shareit.item.Item;
+import ru.practicum.shareit.user.User;
 
 import java.time.LocalDateTime;
 
@@ -29,11 +31,11 @@ public class BookingDto {
 
     @NotNull(groups = ValidationGroups.CreateGroup.class)
     @Positive(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
-    private long item;
+    private Item item;
 
     @NotNull(groups = ValidationGroups.CreateGroup.class)
     @Positive(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
-    private long booker;
+    private User booker;
 
     @Null
     private BookingStatus bookingStatus;

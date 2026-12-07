@@ -25,10 +25,10 @@ public class BookingMemoryRepository {
 
 
     public Booking findByItemId(long id) {
-        return bookings.values().stream()
+        return null;/*bookings.values().stream()
                 .filter(booking -> booking.getBookingStatus() == BookingStatus.APPROVED
                         && booking.getItem() == id)
-                .findFirst().orElse(null);
+                .findFirst().orElse(null);*/
     }
 
     public Booking create(Booking newBooking) {

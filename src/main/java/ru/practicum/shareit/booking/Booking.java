@@ -24,15 +24,15 @@ public class Booking {
     @Column(name = "end_date_time")
     private LocalDateTime end;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private Item item;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private User booker;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "booking_status")
-    private BookingStatus bookingStatus;
+    private BookingStatus status;
 
-    private String review;
+    //private String review;
 }

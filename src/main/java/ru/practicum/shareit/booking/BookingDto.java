@@ -1,13 +1,12 @@
-package ru.practicum.shareit.booking.dto;
+package ru.practicum.shareit.booking;
 
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Null;
-import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import org.springframework.web.bind.annotation.RequestParam;
 import ru.practicum.shareit.ValidationGroups;
-import ru.practicum.shareit.booking.BookingStatus;
 import ru.practicum.shareit.item.Item;
 import ru.practicum.shareit.user.User;
 
@@ -19,6 +18,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 public class BookingDto {
+    @Null(groups = ValidationGroups.CreateGroup.class)
     private long id;
 
     @NotNull(groups = ValidationGroups.CreateGroup.class)
@@ -30,16 +30,14 @@ public class BookingDto {
     private LocalDateTime end;
 
     @NotNull(groups = ValidationGroups.CreateGroup.class)
-    @Positive(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
     private Item item;
 
-    @NotNull(groups = ValidationGroups.CreateGroup.class)
-    @Positive(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
+    @Null(groups = ValidationGroups.CreateGroup.class)
     private User booker;
 
-    @Null
-    private BookingStatus bookingStatus;
+    @Null(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
+    private BookingStatus status;
 
-    @Null
-    private String review;
+    //@Null
+    //private String review;
 }

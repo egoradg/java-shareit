@@ -38,7 +38,6 @@ public class ItemController {
     public ItemDto addItem(
             @RequestBody @Validated(ValidationGroups.CreateGroup.class) ItemDto item,
             @RequestHeader("X-Sharer-User-Id") Long userId) {
-        System.out.println(userId);
         return service.addItem(item, userId);
     }
 

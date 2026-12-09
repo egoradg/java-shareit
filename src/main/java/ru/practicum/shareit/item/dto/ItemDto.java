@@ -1,9 +1,8 @@
-package ru.practicum.shareit.item;
+package ru.practicum.shareit.item.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Null;
-import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import ru.practicum.shareit.ValidationGroups;
@@ -28,7 +27,7 @@ public class ItemDto {
     @NotNull(groups = ValidationGroups.CreateGroup.class)
     private Boolean available;
 
-    @Null
+    @Null(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
     private User owner;
 
     private ItemRequest request;

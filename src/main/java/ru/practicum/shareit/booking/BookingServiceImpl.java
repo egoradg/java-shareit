@@ -3,12 +3,14 @@ package ru.practicum.shareit.booking;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import ru.practicum.shareit.booking.dto.BookingCreateRequest;
+import ru.practicum.shareit.booking.dto.BookingDto;
 import ru.practicum.shareit.exception.BadArgumentException;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.Item;
 import ru.practicum.shareit.item.ItemMapper;
 import ru.practicum.shareit.item.ItemService;
-import ru.practicum.shareit.item.ItemDto;
+import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.user.User;
 import ru.practicum.shareit.user.UserMapper;
 import ru.practicum.shareit.user.UserService;
@@ -79,7 +81,6 @@ public class BookingServiceImpl implements BookingService {
                 status = approved ? BookingStatus.APPROVED : BookingStatus.REJECTED;
             if (oldBooking.getStatus() == BookingStatus.APPROVED) {
                 status = BookingStatus.CANCELED;
-                //repo.saveReview(bookingId, review);
             }
         } else {
             throw new BadArgumentException("Только владелец может изменять статус бронирования");
@@ -89,24 +90,6 @@ public class BookingServiceImpl implements BookingService {
         repo.setStatus(bookingId, status);
         log.info("Бронирование с id: " + bookingId + " переведено в статус: " + status);
         return BookingMapper.toBookingDto(oldBooking);
-    }
-
-    @Override
-    public BookingDto update(Long bookingId, Long userId, BookingDto newBooking) {
-        userService.findById(userId);
-        Booking oldBooking = getBookingById(bookingId);
-        if (oldBooking.getBooker().getId() != userId)
-            throw new BadArgumentException("Только владелец может изменять своё бронирование");
-
-        if (newBooking.getStart() != null)
-            oldBooking.setStart(newBooking.getStart());
-
-        if (newBooking.getEnd() != null)
-            oldBooking.setEnd(newBooking.getEnd());
-
-        Booking updatedBooking = repo.save(oldBooking);
-        log.info("Бронирование изменено: " + updatedBooking);
-        return BookingMapper.toBookingDto(updatedBooking);
     }
 
     @Override
@@ -122,34 +105,29 @@ public class BookingServiceImpl implements BookingService {
                 .map(BookingMapper::toBookingDto)
                 .toList();
 
-        BookingStatus status;
         List<Booking> bookings;
         LocalDateTime now = LocalDateTime.now();
 
         switch (state) {
             case "CURRENT": {
-                status = BookingStatus.APPROVED;
-                bookings = repo.findAllByBookerIdAndStatusAndStartIsBeforeAndEndIsAfter(userId, status, now, now);
+                bookings = repo.findAllByBookerIdAndStatusAndStartIsBeforeAndEndIsAfter(userId,
+                        BookingStatus.APPROVED, now, now);
                 break;
             }
             case "PAST": {
-                status = BookingStatus.CANCELED;
-                bookings = repo.findAllByBookerIdAndStatus(userId, status);
+                bookings = repo.findAllByBookerIdAndStatus(userId, BookingStatus.CANCELED);
                 break;
             }
             case "FUTURE": {
-                status = BookingStatus.APPROVED;
-                bookings = repo.findAllByBookerIdAndStatusAndStartIsAfter(userId, status, now);
+                bookings = repo.findAllByBookerIdAndStatusAndStartIsAfter(userId, BookingStatus.APPROVED, now);
                 break;
             }
             case "WAITING": {
-                status = BookingStatus.WAITING;
-                bookings = repo.findAllByBookerIdAndStatus(userId, status);
+                bookings = repo.findAllByBookerIdAndStatus(userId, BookingStatus.WAITING);
                 break;
             }
             case "REJECTED": {
-                status = BookingStatus.REJECTED;
-                bookings = repo.findAllByBookerIdAndStatus(userId, status);
+                bookings = repo.findAllByBookerIdAndStatus(userId, BookingStatus.REJECTED);
                 break;
             }
             default: {
@@ -170,41 +148,35 @@ public class BookingServiceImpl implements BookingService {
                 .map(BookingMapper::toBookingDto)
                 .toList();
 
-        BookingStatus status;
         List<Booking> bookings;
         LocalDateTime now = LocalDateTime.now();
 
         switch (state) {
             case "CURRENT": {
-                status = BookingStatus.APPROVED;
-                bookings = repo.findAllByItemOwnerIdAndStatusAndStartIsBeforeAndEndIsAfter(userId, status, now, now);
+                bookings = repo.findAllByItemOwnerIdAndStatusAndStartIsBeforeAndEndIsAfter(userId,
+                        BookingStatus.APPROVED, now, now);
                 break;
             }
             case "PAST": {
-                status = BookingStatus.CANCELED;
-                bookings = repo.findAllByItemOwnerIdAndStatus(userId, status);
+                bookings = repo.findAllByItemOwnerIdAndStatus(userId, BookingStatus.CANCELED);
                 break;
             }
             case "FUTURE": {
-                status = BookingStatus.APPROVED;
-                bookings = repo.findAllByItemOwnerIdAndStatusAndStartIsAfter(userId, status, now);
+                bookings = repo.findAllByItemOwnerIdAndStatusAndStartIsAfter(userId, BookingStatus.APPROVED, now);
                 break;
             }
             case "WAITING": {
-                status = BookingStatus.WAITING;
-                bookings = repo.findAllByItemOwnerIdAndStatus(userId, status);
+                bookings = repo.findAllByItemOwnerIdAndStatus(userId, BookingStatus.WAITING);
                 break;
             }
             case "REJECTED": {
-                status = BookingStatus.REJECTED;
-                bookings = repo.findAllByItemOwnerIdAndStatus(userId, status);
+                bookings = repo.findAllByItemOwnerIdAndStatus(userId, BookingStatus.REJECTED);
                 break;
             }
             default: {
                 bookings = repo.findAllByItemOwnerId(userId);
             }
         }
-        System.out.println(bookings);
 
         return bookings.stream()
                 .map(BookingMapper::toBookingDto)

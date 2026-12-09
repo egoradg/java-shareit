@@ -15,7 +15,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     @Modifying
     @Transactional
     @Query("update Booking b set b.status = :status where b.id = :id")
-    void setStatus(@Param("id") Long id,@Param("status") BookingStatus status);
+    void setStatus(@Param("id") Long id, @Param("status") BookingStatus status);
 
     List<Booking> findAllByBookerId(Long userId);
 
@@ -34,4 +34,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     List<Booking> findAllByItemOwnerIdAndStatusAndStartIsBeforeAndEndIsAfter(Long userId, BookingStatus status,
                                                                              LocalDateTime now, LocalDateTime now1);
+
+    List<Booking> findAllByItemIdInAndStatusOrderByStartAsc(List<Long> itemIds, BookingStatus status);
 }

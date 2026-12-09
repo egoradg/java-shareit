@@ -1,11 +1,14 @@
 package ru.practicum.shareit.item;
 
+import ru.practicum.shareit.item.dto.ItemDto;
+import ru.practicum.shareit.item.dto.ItemWithBookingDates;
+
 import java.util.List;
 
 public interface ItemService {
     ItemDto getItemById(Long id);
 
-    List<ItemDto> getItemsByUserId(Long userId);
+    List<ItemWithBookingDates> getItemsByUserId(Long userId);
 
     ItemDto addItem(ItemDto item, Long userId);
 

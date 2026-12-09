@@ -33,6 +33,4 @@ public class Booking {
     @Enumerated(EnumType.STRING)
     @Column(name = "booking_status")
     private BookingStatus status;
-
-    //private String review;
 }

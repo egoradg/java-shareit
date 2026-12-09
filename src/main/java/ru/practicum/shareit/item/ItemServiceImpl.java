@@ -3,15 +3,22 @@ package ru.practicum.shareit.item;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import ru.practicum.shareit.booking.Booking;
+import ru.practicum.shareit.booking.BookingRepository;
+import ru.practicum.shareit.booking.BookingStatus;
 import ru.practicum.shareit.exception.BadArgumentException;
 import ru.practicum.shareit.exception.NotFoundException;
-import ru.practicum.shareit.user.User;
+import ru.practicum.shareit.item.dto.ItemDto;
+import ru.practicum.shareit.item.dto.ItemWithBookingDates;
 import ru.practicum.shareit.user.UserDto;
 import ru.practicum.shareit.user.UserMapper;
 import ru.practicum.shareit.user.UserService;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -19,6 +26,7 @@ import java.util.Objects;
 public class ItemServiceImpl implements ItemService {
     private final ItemRepository repo;
     private final UserService userService;
+    private final BookingRepository bookingRepository;
 
     @Override
     public ItemDto getItemById(Long id) {
@@ -28,11 +36,22 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public List<ItemDto> getItemsByUserId(Long userId) {
+    @Transactional
+    public List<ItemWithBookingDates> getItemsByUserId(Long userId) {
         userService.findById(userId);
 
-        return repo.findByOwnerId(userId).stream()
-                .map(ItemMapper::toItemDto)
+        List<Item> items = repo.findByOwnerId(userId);
+
+        List<Long> itemsIds = items.stream().map(Item::getId).toList();
+
+        List<Booking> bookings =
+                bookingRepository.findAllByItemIdInAndStatusOrderByStartAsc(itemsIds, BookingStatus.APPROVED);
+
+        Map<Long, List<Booking>> bookingsWithDates = bookings.stream()
+                .collect(Collectors.groupingBy(b -> b.getItem().getId()));
+
+        return items.stream()
+                .map(item -> ItemMapper.toItemWithDates(item, bookingsWithDates.get(item.getId())))
                 .toList();
     }
 
@@ -76,7 +95,7 @@ public class ItemServiceImpl implements ItemService {
         log.info("Вещь с id = " + id + " удалена");
     }
 
-    private Item findItemById(Long id){
+    private Item findItemById(Long id) {
         return repo.findById(id).orElseThrow(() -> new NotFoundException("Вещи с id = " + id + " нет"));
     }
 }

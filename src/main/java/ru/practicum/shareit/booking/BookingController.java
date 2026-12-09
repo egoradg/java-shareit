@@ -5,9 +5,9 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.ValidationGroups;
+import ru.practicum.shareit.booking.dto.BookingCreateRequest;
+import ru.practicum.shareit.booking.dto.BookingDto;
 
 import java.util.List;
 
@@ -22,7 +22,7 @@ public class BookingController {
 
     @GetMapping
     public List<BookingDto> getAllBookings(@RequestParam(required = false) String state, @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
-            return service.findAllByUser(state, userId);
+        return service.findAllByUser(state, userId);
     }
 
     @GetMapping("/owner")

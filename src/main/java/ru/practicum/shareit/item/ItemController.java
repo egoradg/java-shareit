@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import ru.practicum.shareit.ValidationGroups;
+import ru.practicum.shareit.item.dto.ItemDto;
+import ru.practicum.shareit.item.dto.ItemWithBookingDates;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +21,7 @@ public class ItemController {
     private final ItemService service;
 
     @GetMapping
-    public List<ItemDto> getUsersItems(@RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
+    public List<ItemWithBookingDates> getUsersItems(@RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
         return service.getItemsByUserId(userId);
     }
 

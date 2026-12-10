@@ -8,7 +8,9 @@ import ru.practicum.shareit.item.Item;
 
 import java.time.LocalDateTime;
 
-@Getter @Setter @ToString
+@Getter
+@Setter
+@ToString
 public class CommentDto {
 
     private Long id;

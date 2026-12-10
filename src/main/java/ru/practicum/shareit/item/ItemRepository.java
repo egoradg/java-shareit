@@ -10,12 +10,12 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
     List<Item> findByOwnerId(Long id);
 
     @Query("""
-        select it from Item it
-        where it.available = true
-        and (lower(it.name) like lower(concat('%', :text, '%'))
-               or lower(it.description) like lower(concat('%', :text, '%'))
-        )
-        """)
+            select it from Item it
+            where it.available = true
+            and (lower(it.name) like lower(concat('%', :text, '%'))
+                   or lower(it.description) like lower(concat('%', :text, '%'))
+            )
+            """)
     List<Item> findByText(@Param("text") String text);
 
 }

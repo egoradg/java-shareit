@@ -43,6 +43,4 @@ public class ExceptionController {
     public ErrorResponse handleNotRuntimeException(RuntimeException e) {
         return new ErrorResponse("Ошибка сервера." + e.getMessage());
     }
-
-
 }

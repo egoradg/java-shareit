@@ -15,5 +15,5 @@ public interface ItemRequestService {
 
     ItemRequestDto updateRequest(Long requestId, ItemRequestDto newRequest);
 
-    void delete(@Positive Long requestId);
+    void delete(Long requestId);
 }

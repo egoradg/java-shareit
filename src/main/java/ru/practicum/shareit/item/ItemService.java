@@ -3,7 +3,6 @@ package ru.practicum.shareit.item;
 import jakarta.validation.constraints.Positive;
 import ru.practicum.shareit.item.dto.CommentDto;
 import ru.practicum.shareit.item.dto.ItemDto;
-import ru.practicum.shareit.item.dto.ItemWithBookingDates;
 import ru.practicum.shareit.item.dto.RequestItemDto;
 
 import java.util.List;

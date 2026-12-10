@@ -7,7 +7,9 @@ import lombok.*;
  * TODO Sprint add-controllers.
  */
 @Entity
-@Getter @Setter @ToString
+@Getter
+@Setter
+@ToString
 @Table(name = "users")
 public class User {
     @Id

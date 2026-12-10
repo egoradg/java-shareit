@@ -68,7 +68,7 @@ public class UserService {
         log.info("Пользователь с id: " + userId + " удалён");
     }
 
-    private User getUserById(Long id){
+    private User getUserById(Long id) {
         return repo.findById(id).orElseThrow(() -> new NotFoundException("Пользователя с id = " + id + " нет"));
     }
 }

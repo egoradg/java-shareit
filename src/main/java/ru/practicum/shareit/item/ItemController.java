@@ -29,10 +29,6 @@ public class ItemController {
 
     @GetMapping("/{itemId}")
     public ItemDto getItemById(@PathVariable Long itemId, @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
-        System.out.println("-".repeat(30));
-        System.out.println(itemId);
-        System.out.println(userId);
-        System.out.println("-".repeat(30));
         return service.getItemById(itemId, userId);
     }
 

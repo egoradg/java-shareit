@@ -14,10 +14,10 @@ public class ItemRequestMapper {
 
     public static ItemRequest toItemRequest(ItemRequestDto dto) {
         ItemRequest request = new ItemRequest();
-                request.setId(dto.getId());
-                request.setDescription(dto.getDescription());
-                request.setRequestor(dto.getRequestor());
-                request.setCreated(dto.getCreated());
+        request.setId(dto.getId());
+        request.setDescription(dto.getDescription());
+        request.setRequestor(dto.getRequestor());
+        request.setCreated(dto.getCreated());
         return request;
     }
 }

@@ -1,11 +1,7 @@
 package ru.practicum.shareit.item.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Null;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import ru.practicum.shareit.ValidationGroups;
 import ru.practicum.shareit.booking.dto.BookingDto;
 import ru.practicum.shareit.request.dto.ItemRequestDto;
 import ru.practicum.shareit.user.UserDto;
@@ -19,7 +15,6 @@ import java.util.List;
 @AllArgsConstructor
 public class ItemDto {
     private Long id;
-
 
     private String name;
 

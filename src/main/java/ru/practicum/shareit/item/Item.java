@@ -9,7 +9,9 @@ import ru.practicum.shareit.user.User;
  * TODO Sprint add-controllers.
  */
 @Entity
-@Getter @Setter @ToString
+@Getter
+@Setter
+@ToString
 @Table(name = "items")
 public class Item {
     @Id

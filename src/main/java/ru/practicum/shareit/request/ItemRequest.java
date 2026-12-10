@@ -10,7 +10,9 @@ import java.time.LocalDateTime;
  * TODO Sprint add-item-requests.
  */
 @Entity
-@Getter @Setter @ToString
+@Getter
+@Setter
+@ToString
 @Table(name = "requests")
 public class ItemRequest {
     @Id

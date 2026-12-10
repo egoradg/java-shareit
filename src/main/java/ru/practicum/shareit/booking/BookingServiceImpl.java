@@ -74,7 +74,7 @@ public class BookingServiceImpl implements BookingService {
 
         BookingStatus status = oldBooking.getStatus();
 
-        if (userId == oldBooking.getBooker().getId() && oldBooking.getStatus() == BookingStatus.WAITING) {
+        if (Objects.equals(userId, oldBooking.getBooker().getId()) && oldBooking.getStatus() == BookingStatus.WAITING) {
             status = BookingStatus.CANCELED;
         } else if (item.getOwner().getId().equals(userId)) {
             if (oldBooking.getStatus() == BookingStatus.WAITING)

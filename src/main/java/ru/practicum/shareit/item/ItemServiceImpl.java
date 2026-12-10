@@ -41,7 +41,7 @@ public class ItemServiceImpl implements ItemService {
                 .map(CommentMapper::toCommentDto)
                 .toList();
 
-        if (userId != null && item.getOwner().getId() == userId)
+        if (userId != null && Objects.equals(item.getOwner().getId(), userId))
             return getItemWithBookingDates(item, comments);
         else
             return ItemMapper.toItemDto(item, null, comments);

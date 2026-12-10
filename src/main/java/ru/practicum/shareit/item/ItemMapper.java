@@ -1,42 +1,42 @@
 package ru.practicum.shareit.item;
 
 import ru.practicum.shareit.booking.Booking;
+import ru.practicum.shareit.booking.BookingMapper;
+import ru.practicum.shareit.item.dto.CommentDto;
 import ru.practicum.shareit.item.dto.ItemDto;
-import ru.practicum.shareit.item.dto.ItemWithBookingDates;
+import ru.practicum.shareit.item.dto.RequestItemDto;
+import ru.practicum.shareit.request.ItemRequest;
+import ru.practicum.shareit.request.ItemRequestMapper;
+import ru.practicum.shareit.request.dto.ItemRequestDto;
+import ru.practicum.shareit.user.UserMapper;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class ItemMapper {
-    public static ItemDto toItemDto(Item item) {
-        return new ItemDto(
-                item.getId(),
-                item.getName(),
-                item.getDescription(),
-                item.getAvailable(),
-                item.getOwner(),
-                item.getRequest()
-        );
-    }
-
     public static Item toItem(ItemDto itemDto) {
+        ItemRequestDto request = itemDto.getRequest();
         Item item = new Item();
         item.setId(itemDto.getId());
         item.setName(itemDto.getName());
         item.setDescription(itemDto.getDescription());
         item.setAvailable(itemDto.getAvailable());
-        item.setOwner(itemDto.getOwner());
-        item.setRequest(itemDto.getRequest());
+        item.setOwner(UserMapper.toUser(itemDto.getOwner()));
+        if (request != null)
+            item.setRequest(ItemRequestMapper.toItemRequest(request));
         return item;
     }
 
-    public static ItemWithBookingDates toItemWithDates(Item item, List<Booking> bookings) {
-        ItemWithBookingDates itemWithDates = new ItemWithBookingDates(item.getId(),
+    public static ItemDto toItemDto(Item item, List<Booking> bookings, List<CommentDto> comments) {
+        ItemRequest request = item.getRequest();
+        ItemDto itemWithDates = new ItemDto(
+                item.getId(),
                 item.getName(),
                 item.getDescription(),
                 item.getAvailable(),
-                item.getOwner(),
-                item.getRequest()
+                UserMapper.toUserDto(item.getOwner()),
+                request != null ? ItemRequestMapper.toItemRequestDto(request) : null,
+                comments
         );
         if (bookings == null || bookings.isEmpty())
             return itemWithDates;
@@ -44,22 +44,28 @@ public class ItemMapper {
         Booking current = bookings.getFirst() != null ? bookings.getFirst() : null;
         if (bookings.size() == 1) {
             if (current.getStart().isBefore(LocalDateTime.now())) {
-                itemWithDates.setCurrentBookingStart(current.getStart());
-                itemWithDates.setCurrentBookingEnd(current.getEnd());
+                itemWithDates.setLastBooking(BookingMapper.toBookingDto(current));
             } else {
-                itemWithDates.setFutureBookingStart(current.getStart());
-                itemWithDates.setFutureBookingEnd(current.getEnd());
+                itemWithDates.setNextBooking(BookingMapper.toBookingDto(current));
             }
             return itemWithDates;
         }
 
         Booking next = bookings.get(1);
 
-        itemWithDates.setCurrentBookingStart(current.getStart());
-        itemWithDates.setCurrentBookingEnd(current.getEnd());
-        itemWithDates.setFutureBookingStart(next.getStart());
-        itemWithDates.setFutureBookingEnd(next.getEnd());
+        itemWithDates.setLastBooking(BookingMapper.toBookingDto(current));
+        itemWithDates.setNextBooking(BookingMapper.toBookingDto(next));
 
         return itemWithDates;
+    }
+
+    public static Item toItemFromRequest(RequestItemDto itemDto) {
+        Item item = new Item();
+        item.setName(itemDto.getName());
+        item.setDescription(itemDto.getDescription());
+        item.setAvailable(itemDto.getAvailable());
+        //item.setOwner(UserMapper.toUser(itemDto.getOwner()));
+        //item.setRequest(ItemRequestMapper.toItemRequest(itemDto.getRequest()));
+        return item;
     }
 }

@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     Booking findByItemIdAndStatus(Long id, BookingStatus status);
@@ -36,4 +37,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
                                                                              LocalDateTime now, LocalDateTime now1);
 
     List<Booking> findAllByItemIdInAndStatusOrderByStartAsc(List<Long> itemIds, BookingStatus status);
+
+    Optional<Booking> findByItemIdAndBookerIdAndStatus(Long itemId, Long userId, BookingStatus status);
 }

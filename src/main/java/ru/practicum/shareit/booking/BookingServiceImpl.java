@@ -36,8 +36,9 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public BookingDto create(BookingCreateRequest newBooking, Long userId) {
+        log.info("Попытка создать бронирование");
         User user = UserMapper.toUser(userService.findById(userId));
-        Item item = ItemMapper.toItem(itemService.getItemById(newBooking.getItemId()));
+        Item item = ItemMapper.toItem(itemService.getItemById(newBooking.getItemId(), null));
         if (!item.getAvailable())
             throw new BadArgumentException("Вы не можете забронировать эту вещь так," +
                     " как она сейчас не доступна для бронирования");
@@ -62,11 +63,10 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public BookingDto confirmStatus(Long bookingId, Long userId, Boolean approved) {
-        System.out.println(userId);
+        log.info("Попытка изменить статус бронирования");
+
         Booking oldBooking = getBookingById(bookingId);
-        System.out.println(oldBooking);
-        ItemDto item = itemService.getItemById(oldBooking.getItem().getId());
-        System.out.println(item);
+        ItemDto item = itemService.getItemById(oldBooking.getItem().getId(), null);
 
         if (!Objects.equals(item.getOwner().getId(), userId) && !Objects.equals(oldBooking.getBooker().getId(), userId))
             throw new BadArgumentException("Только владелец или арендатор может изменять статус бронирования");
@@ -94,6 +94,7 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public void delete(Long bookingId) {
+        log.info("Попытка удалить бронирование");
         repo.deleteById(bookingId);
         log.info("Бронирование удалено");
     }

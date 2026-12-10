@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import ru.practicum.shareit.exception.BadArgumentException;
+import ru.practicum.shareit.exception.ConflictException;
 import ru.practicum.shareit.exception.NotFoundException;
 
 import java.util.List;
@@ -27,10 +28,12 @@ public class UserService {
     }
 
     public UserDto create(UserDto newUser) {
+        log.info("Попытка создать пользователя");
+
         if (newUser.getEmail().isEmpty() || newUser.getEmail().isBlank())
             throw new BadArgumentException("Email не может быть пустым");
         if (repo.findByEmail(newUser.getEmail()).isPresent())
-            throw new BadArgumentException("Этот email уже используеться");
+            throw new ConflictException("Этот email уже используеться");
 
         if (newUser.getName().isEmpty() || newUser.getName().isBlank())
             throw new BadArgumentException("Имя не может быть пустым");
@@ -41,6 +44,8 @@ public class UserService {
     }
 
     public UserDto update(Long userId, UserDto newUser) {
+        log.info("Попытка изменить пользователя");
+
         User userToUpdate = getUserById(userId);
 
         if (newUser.getName() != null && !newUser.getName().isBlank())
@@ -48,7 +53,7 @@ public class UserService {
 
         if (newUser.getEmail() != null && !newUser.getEmail().isBlank()) {
             if (repo.findByEmail(newUser.getEmail()).isPresent())
-                throw new BadArgumentException("Этот email уже используеться");
+                throw new ConflictException("Этот email уже используеться");
             userToUpdate.setEmail(newUser.getEmail());
         }
 
@@ -58,6 +63,7 @@ public class UserService {
     }
 
     public void delete(Long userId) {
+        log.info("Попытка удалить пользователя");
         repo.deleteById(userId);
         log.info("Пользователь с id: " + userId + " удалён");
     }

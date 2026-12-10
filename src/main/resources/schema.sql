@@ -30,7 +30,16 @@ CREATE TABLE IF NOT EXISTS bookings (
     item_id BIGINT,
     booker_id BIGINT,
     booking_status varchar,
-    --review varchar(400),
     CONSTRAINT fk_bookings_to_items FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE,
     CONSTRAINT fk_bookings_to_users FOREIGN KEY(booker_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS comments (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    text varchar(400),
+    item_id BIGINT,
+    author_id BIGINT,
+    created TIMESTAMP,
+    CONSTRAINT fk_comments_to_items FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE,
+    CONSTRAINT fk_comments_to_users FOREIGN KEY(author_id) REFERENCES users(id) ON DELETE CASCADE
 );

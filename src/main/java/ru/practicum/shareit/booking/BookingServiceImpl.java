@@ -32,7 +32,7 @@ public class BookingServiceImpl implements BookingService {
         Booking booking = getBookingById(bookingId);
         log.debug("Бронирование найдено: " + booking);
         if (!Objects.equals(booking.getBooker().getId(), userId)
-                || !Objects.equals(booking.getItem().getOwner().getId(), userId))
+                && !Objects.equals(booking.getItem().getOwner().getId(), userId))
             throw new BadArgumentException("Только владелец или арендатор может смотреть бронирование");
         return BookingMapper.toBookingDto(booking);
     }

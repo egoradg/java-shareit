@@ -28,9 +28,12 @@ public class BookingServiceImpl implements BookingService {
     private final ItemService itemService;
 
     @Override
-    public BookingDto findById(Long bookingId) {
+    public BookingDto findById(Long bookingId, Long userId) {
         Booking booking = getBookingById(bookingId);
         log.debug("Бронирование найдено: " + booking);
+        if (!Objects.equals(booking.getBooker().getId(), userId)
+                || !Objects.equals(booking.getItem().getOwner().getId(), userId))
+            throw new BadArgumentException("Только владелец или арендатор может смотреть бронирование");
         return BookingMapper.toBookingDto(booking);
     }
 
@@ -79,9 +82,6 @@ public class BookingServiceImpl implements BookingService {
         } else if (item.getOwner().getId().equals(userId)) {
             if (oldBooking.getStatus() == BookingStatus.WAITING)
                 status = approved ? BookingStatus.APPROVED : BookingStatus.REJECTED;
-            if (oldBooking.getStatus() == BookingStatus.APPROVED) {
-                status = BookingStatus.CANCELED;
-            }
         } else {
             throw new BadArgumentException("Только владелец может изменять статус бронирования");
         }
@@ -116,7 +116,7 @@ public class BookingServiceImpl implements BookingService {
                 break;
             }
             case "PAST": {
-                bookings = repo.findAllByBookerIdAndStatus(userId, BookingStatus.CANCELED);
+                bookings = repo.findAllByBookerIdAndStatusAndEndIsBefore(userId, BookingStatus.APPROVED, LocalDateTime.now());
                 break;
             }
             case "FUTURE": {
@@ -138,6 +138,7 @@ public class BookingServiceImpl implements BookingService {
 
         return bookings.stream()
                 .map(BookingMapper::toBookingDto)
+                .sorted((o1, o2) -> o2.getStart().compareTo(o1.getStart()))
                 .toList();
     }
 
@@ -181,6 +182,7 @@ public class BookingServiceImpl implements BookingService {
 
         return bookings.stream()
                 .map(BookingMapper::toBookingDto)
+                .sorted((o1, o2) -> o2.getStart().compareTo(o1.getStart()))
                 .toList();
     }
 

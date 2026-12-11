@@ -39,4 +39,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findAllByItemIdInAndStatusOrderByStartAsc(List<Long> itemIds, BookingStatus status);
 
     Optional<Booking> findByItemIdAndBookerIdAndStatus(Long itemId, Long userId, BookingStatus status);
+
+    List<Booking> findAllByBookerIdAndStatusAndEndIsBefore(Long userId, BookingStatus bookingStatus, LocalDateTime now);
 }

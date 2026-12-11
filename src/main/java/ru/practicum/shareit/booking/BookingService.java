@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface BookingService {
 
-    BookingDto findById(Long bookingId);
+    BookingDto findById(Long bookingId, Long userId);
 
     BookingDto create(BookingCreateRequest newBooking, Long userId);
 

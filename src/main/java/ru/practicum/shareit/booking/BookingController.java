@@ -32,8 +32,8 @@ public class BookingController {
     }
 
     @GetMapping("/{bookingId}")
-    public BookingDto getBookingById(@PathVariable @Positive Long bookingId) {
-        return service.findById(bookingId);
+    public BookingDto getBookingById(@PathVariable @Positive Long bookingId, @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
+        return service.findById(bookingId, userId);
     }
 
     @PostMapping

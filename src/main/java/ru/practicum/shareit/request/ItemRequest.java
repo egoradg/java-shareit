@@ -1,18 +1,28 @@
 package ru.practicum.shareit.request;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
+import ru.practicum.shareit.user.User;
 
 import java.time.LocalDateTime;
 
 /**
  * TODO Sprint add-item-requests.
  */
-@Data
-@AllArgsConstructor
+@Entity
+@Getter
+@Setter
+@ToString
+@Table(name = "requests")
 public class ItemRequest {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
     private String description;
-    private long requestor;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User requestor;
+
     private LocalDateTime created;
 }

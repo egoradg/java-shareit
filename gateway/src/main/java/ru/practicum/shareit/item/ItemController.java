@@ -24,7 +24,7 @@ public class ItemController {
     @GetMapping
     public ResponseEntity<Object> getUsersItems(
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
-        log.info("Get items for user {}", userId);
+        log.info("Поиск вещей пользователя user {}", userId);
         return client.getItemsByUserId(userId);
     }
 
@@ -32,13 +32,13 @@ public class ItemController {
     public ResponseEntity<Object> getItemById(
             @PathVariable @Positive Long itemId,
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
-        log.info("Get item {} for user {}", itemId, userId);
+        log.info("Поиск вещи item {} пользователем user {}", itemId, userId);
         return client.getItemById(userId, itemId);
     }
 
     @GetMapping("/search")
     public ResponseEntity<Object> getItemByText(@RequestParam String text) {
-        log.info("Search items by text '{}'", text);
+        log.info("Поиск вещей по строке text '{}'", text);
         if (text.isBlank()) {
             return ResponseEntity.ok(Collections.emptyList());
         }
@@ -50,7 +50,7 @@ public class ItemController {
     public ResponseEntity<Object> addItem(
             @RequestBody @Valid RequestItemDto item,
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
-        log.info("Add item {} for user {}", item, userId);
+        log.info("Добавление вещи item {} пользователем user {}", item, userId);
         return client.addItem(userId, item);
     }
 
@@ -59,7 +59,7 @@ public class ItemController {
             @RequestBody RequestItemDto item,
             @PathVariable @Positive Long itemId,
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
-        log.info("Update item {} for user {}", itemId, userId);
+        log.info("Обновление вещи item {} пользователем user {}", itemId, userId);
         return client.updateItem(userId, itemId, item);
     }
 
@@ -67,7 +67,7 @@ public class ItemController {
     public ResponseEntity<Object> deleteItem(
             @PathVariable @Positive Long itemId,
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
-        log.info("Delete item {} for user {}", itemId, userId);
+        log.info("удаление вещи item {} пользователем user {}", itemId, userId);
         return client.deleteItem(userId, itemId);
     }
 
@@ -77,7 +77,7 @@ public class ItemController {
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId,
             @PathVariable @Positive Long itemId,
             @RequestBody @Valid CommentDto commentDto) {
-        log.info("Add comment {} for item {} by user {}", commentDto, itemId, userId);
+        log.info("Добавление комментария comment {} для item {} пользователем user {}", commentDto, itemId, userId);
         return client.addComment(userId, itemId, commentDto);
     }
 }

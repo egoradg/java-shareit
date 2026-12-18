@@ -35,7 +35,7 @@ public class BookingClient extends BaseClient {
     public ResponseEntity<Object> getBookings(long userId, BookingState state) {
         Map<String, Object> parameters = Map.of(
                 "state", state);
-        return get("?state={state}&from={from}&size={size}", userId, parameters);
+        return get("?state={state}", userId, parameters);
     }
 
     public ResponseEntity<Object> getAllUserBookings(String state, Long userId) {
@@ -48,7 +48,8 @@ public class BookingClient extends BaseClient {
     }
 
     public ResponseEntity<Object> approveBooking(Long userId, Long bookingId, Boolean approved) {
-        return patch("/" + bookingId + "?approved=" + approved, userId);
+        long uId = userId;
+        return patch("/" + bookingId + "?approved=" + approved, uId);
     }
 
     public ResponseEntity<Object> deleteBooking(Long userId, Long bookingId) {

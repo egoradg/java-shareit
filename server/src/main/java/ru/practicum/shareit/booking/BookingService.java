@@ -11,7 +11,7 @@ public interface BookingService {
 
     BookingDto create(BookingCreateRequest newBooking, Long userId);
 
-    BookingDto confirmStatus(Long bookingId, Long userId, Boolean approve/*, String review*/);
+    BookingDto confirmStatus(Long bookingId, Long userId, Boolean approve);
 
     void delete(Long bookingId);
 

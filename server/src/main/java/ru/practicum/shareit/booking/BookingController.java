@@ -41,7 +41,7 @@ public class BookingController {
     }
 
     @PatchMapping("/{bookingId}")
-    public BookingDto updateBooking(
+    public BookingDto updateBookingStatus(
             @PathVariable Long bookingId,
             @RequestHeader("X-Sharer-User-Id") Long userId,
             @RequestParam Boolean approved) {

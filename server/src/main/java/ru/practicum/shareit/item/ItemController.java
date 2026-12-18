@@ -59,7 +59,7 @@ public class ItemController {
     @ResponseStatus(HttpStatus.CREATED)
     public CommentDto addNewComment(@RequestHeader("X-Sharer-User-Id") Long userId,
                                     @PathVariable Long itemId,
-                                    @RequestBody Comment comment) {
-        return service.addNewComment(userId, itemId, comment);
+                                    @RequestBody CommentDto commentDto) {
+        return service.addNewComment(userId, itemId, commentDto);
     }
 }

@@ -138,12 +138,11 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public CommentDto addNewComment(Long userId, Long itemId, Comment comment) {
+    public CommentDto addNewComment(Long userId, Long itemId, CommentDto commentDto) {
         log.info("Попытка оставить отзыв");
         User user = UserMapper.toUser(userService.findById(userId));
         Item item = findItemById(itemId);
-        comment.setAuthor(user);
-        comment.setItem(item);
+        Comment comment = CommentMapper.toComment(commentDto, item, user);
         comment.setCreated(LocalDateTime.now());
         Booking booking = bookingRepository.findByItemIdAndBookerIdAndStatus(itemId, userId, BookingStatus.APPROVED)
                 .orElseThrow(() -> new BadArgumentException("Отзыв можно оставлять только если пользовался этой вещью"));

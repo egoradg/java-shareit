@@ -1,6 +1,5 @@
 package ru.practicum.shareit.item;
 
-import jakarta.validation.constraints.Positive;
 import ru.practicum.shareit.item.dto.CommentDto;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.dto.RequestItemDto;
@@ -20,5 +19,5 @@ public interface ItemService {
 
     void deleteItem(Long id);
 
-    CommentDto addNewComment(@Positive Long userId, Long itemId, Comment comment);
+    CommentDto addNewComment( Long userId, Long itemId, CommentDto comment);
 }

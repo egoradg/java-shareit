@@ -1,12 +1,8 @@
 package ru.practicum.shareit.user;
 
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.ValidationGroups;
 
 import java.util.List;
 
@@ -25,24 +21,24 @@ public class UserController {
     }
 
     @GetMapping("/{userId}")
-    public UserDto getUserById(@PathVariable @Positive Long userId) {
+    public UserDto getUserById(@PathVariable Long userId) {
         return service.findById(userId);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserDto addNewUser(@RequestBody @NotNull @Validated(ValidationGroups.CreateGroup.class) UserDto newUser) {
+    public UserDto addNewUser(@RequestBody UserDto newUser) {
         return service.create(newUser);
     }
 
     @PatchMapping("/{userId}")
-    public UserDto updateUser(@PathVariable @NotNull @Positive Long userId,
-                              @RequestBody @NotNull @Validated(ValidationGroups.UpdateGroup.class) UserDto newUser) {
+    public UserDto updateUser(@PathVariable Long userId,
+                              @RequestBody UserDto newUser) {
         return service.update(userId, newUser);
     }
 
     @DeleteMapping("/{userId}")
-    public void deleteUser(@PathVariable @Positive Long userId) {
+    public void deleteUser(@PathVariable Long userId) {
         service.delete(userId);
     }
 }

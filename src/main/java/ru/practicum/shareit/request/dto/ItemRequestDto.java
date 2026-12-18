@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import ru.practicum.shareit.ValidationGroups;
+import ru.practicum.shareit.user.User;
 
 import java.time.LocalDateTime;
 
@@ -23,7 +24,7 @@ public class ItemRequestDto {
     private String description;
 
     @Positive(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
-    private long requestor;
+    private User requestor;
 
     @Null(groups = {ValidationGroups.CreateGroup.class, ValidationGroups.UpdateGroup.class})
     private LocalDateTime created;

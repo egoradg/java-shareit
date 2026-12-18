@@ -1,12 +1,12 @@
 package ru.practicum.shareit.booking;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.ValidationGroups;
+import ru.practicum.shareit.booking.dto.BookingCreateRequest;
 import ru.practicum.shareit.booking.dto.BookingDto;
 
 import java.util.List;
@@ -21,38 +21,35 @@ public class BookingController {
     private final BookingService service;
 
     @GetMapping
-    public List<BookingDto> getAllBookings() {
-        return service.findAll();
+    public List<BookingDto> getAllBookings(@RequestParam(required = false) String state, @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
+        return service.findAllByUser(state, userId);
+    }
+
+    @GetMapping("/owner")
+    public List<BookingDto> getAllUserBookings(@RequestParam(required = false) String state, @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
+        System.out.println(userId);
+        return service.getAllUserBookings(state, userId);
     }
 
     @GetMapping("/{bookingId}")
-    public BookingDto getBookingById(@PathVariable @Positive Long bookingId) {
-        return service.findById(bookingId);
+    public BookingDto getBookingById(@PathVariable @Positive Long bookingId, @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
+        return service.findById(bookingId, userId);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BookingDto addNewBooking(
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId,
-            @RequestBody @NotNull @Validated(ValidationGroups.CreateGroup.class) BookingDto newBooking) {
+            @RequestBody @NotNull @Valid BookingCreateRequest newBooking) {
         return service.create(newBooking, userId);
     }
 
-    @PatchMapping("/{BookingId}")
+    @PatchMapping("/{bookingId}")
     public BookingDto updateBooking(
             @PathVariable @NotNull @Positive Long bookingId,
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId,
-            @RequestBody @NotNull @Validated(ValidationGroups.UpdateGroup.class) BookingDto newBooking) {
-        return service.update(bookingId, userId, newBooking);
-    }
-
-    @PatchMapping("/{BookingId}/status")
-    public BookingDto updateBooking(
-            @PathVariable @NotNull @Positive Long bookingId,
-            @RequestHeader("X-Sharer-User-Id") @Positive Long userId,
-            @RequestParam Boolean approve,
-            @RequestParam String review) {
-        return service.confirmStatus(bookingId, userId, approve, review);
+            @RequestParam Boolean approved) {
+        return service.confirmStatus(bookingId, userId, approved);
     }
 
     @DeleteMapping("/{bookingId}")

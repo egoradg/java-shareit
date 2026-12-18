@@ -38,7 +38,6 @@ public class UserController {
     @PatchMapping("/{userId}")
     public UserDto updateUser(@PathVariable @NotNull @Positive Long userId,
                               @RequestBody @NotNull @Validated(ValidationGroups.UpdateGroup.class) UserDto newUser) {
-        System.out.println(newUser);
         return service.update(userId, newUser);
     }
 

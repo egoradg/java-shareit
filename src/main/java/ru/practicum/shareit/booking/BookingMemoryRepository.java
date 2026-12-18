@@ -25,14 +25,14 @@ public class BookingMemoryRepository {
 
 
     public Booking findByItemId(long id) {
-        return bookings.values().stream()
+        return null;/*bookings.values().stream()
                 .filter(booking -> booking.getBookingStatus() == BookingStatus.APPROVED
                         && booking.getItem() == id)
-                .findFirst().orElse(null);
+                .findFirst().orElse(null);*/
     }
 
     public Booking create(Booking newBooking) {
-        newBooking.setBookingStatus(BookingStatus.WAITING);
+        newBooking.setStatus(BookingStatus.WAITING);
         newBooking.setId(getIdForCreate());
         bookings.put(newBooking.getId(), newBooking);
         return newBooking;
@@ -52,7 +52,7 @@ public class BookingMemoryRepository {
 
     public Booking setBookingStatus(Long bookingId, BookingStatus status) {
         Booking booking = bookings.get(bookingId);
-        booking.setBookingStatus(status);
+        booking.setStatus(status);
         return booking;
     }
 
@@ -66,6 +66,6 @@ public class BookingMemoryRepository {
 
     public void saveReview(Long bookingId, String review) {
         Booking booking = bookings.get(bookingId);
-        booking.setReview(review);
+        //booking.setReview(review);
     }
 }

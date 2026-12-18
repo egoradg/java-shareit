@@ -26,6 +26,13 @@ public class ItemRequestController {
         return client.getAllRequests(userId);
     }
 
+    @GetMapping
+    public ResponseEntity<Object> getUserRequests(
+            @RequestHeader("X-Sharer-User-Id") @Positive Long userId) {
+        log.info("Get all requests, userId={}", userId);
+        return client.getUserRequests(userId);
+    }
+
     @GetMapping("/{requestId}")
     public ResponseEntity<Object> getRequestById(
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId,

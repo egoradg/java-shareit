@@ -1,5 +1,6 @@
 package ru.practicum.shareit.itemrequest;
 
+import jakarta.validation.constraints.Positive;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
@@ -43,5 +44,10 @@ public class ItemRequestClient extends BaseClient {
 
     public ResponseEntity<Object> deleteRequest(Long userId, Long requestId) {
         return delete("/" + requestId, userId);
+    }
+
+    public ResponseEntity<Object> getUserRequests(Long userId) {
+        return get("", userId);
+
     }
 }

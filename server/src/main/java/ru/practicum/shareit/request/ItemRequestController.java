@@ -22,6 +22,11 @@ public class ItemRequestController {
         return service.getAllRequests();
     }
 
+    @GetMapping
+    public List<ItemRequestDto> getUserRequests(@RequestHeader("X-Sharer-User-Id") Long userId) {
+        return service.getUserRequests(userId);
+    }
+
     @GetMapping("/{requestId}")
     public ItemRequestDto getRequestById(@PathVariable Long requestId) {
         return service.getRequestById(requestId);
@@ -32,7 +37,7 @@ public class ItemRequestController {
     public ItemRequestDto createRequest(
             @RequestHeader("X-Sharer-User-Id") Long userId,
             @RequestBody ItemRequestDto newRequest) {
-        return service.create(newRequest);
+        return service.create(userId, newRequest);
     }
 
     @PatchMapping("/{requestId}")

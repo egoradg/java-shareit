@@ -12,6 +12,10 @@ import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.dto.CommentDto;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.dto.RequestItemDto;
+import ru.practicum.shareit.request.ItemRequest;
+import ru.practicum.shareit.request.ItemRequestMapper;
+import ru.practicum.shareit.request.ItemRequestService;
+import ru.practicum.shareit.request.RequestRepository;
 import ru.practicum.shareit.user.User;
 import ru.practicum.shareit.user.UserMapper;
 import ru.practicum.shareit.user.UserService;
@@ -30,6 +34,7 @@ public class ItemServiceImpl implements ItemService {
     private final UserService userService;
     private final CommentRepository commentRepository;
     private final BookingRepository bookingRepository;
+    private final ItemRequestService requestService;
 
     @Override
     public ItemDto getItemById(Long id, Long userId) {
@@ -83,6 +88,12 @@ public class ItemServiceImpl implements ItemService {
         log.info("Попытка создать вещь");
         User owner = UserMapper.toUser(userService.findById(userId));
         Item itemToCreate = ItemMapper.toItemFromRequest(item);
+
+        if (item.getRequestId() != null) {
+            ItemRequest request = ItemRequestMapper.toItemRequest(requestService.getRequestById(item.getRequestId()));
+            itemToCreate.setRequest(request);
+        }
+
         itemToCreate.setOwner(owner);
 
         Item createdItem = repo.save(itemToCreate);
@@ -152,5 +163,15 @@ public class ItemServiceImpl implements ItemService {
         Comment createdComment = commentRepository.save(comment);
         log.info("Оставлен комментарий: " + createdComment);
         return CommentMapper.toCommentDto(createdComment);
+    }
+
+    @Override
+    public List<Item> findAllByRequestIdInAndAvailableOrderByCreatedDesc(List<Long> requestsIds, boolean b) {
+        return repo.findAllByRequestIdInAndAvailable(requestsIds, b);
+    }
+
+    @Override
+    public List<Item> findByRequestIdAndAvailableOrderByCreatedDesc(long requestId, boolean b) {
+        return repo.findByRequestIdAndAvailable(requestId, b);
     }
 }

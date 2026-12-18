@@ -50,4 +50,8 @@ public class ItemRequestMemoryRepository {
 
         requests.remove(requestId);
     }
+
+    public List<ItemRequest> findAllByRequestorId(Long userId) {
+        return null;
+    }
 }

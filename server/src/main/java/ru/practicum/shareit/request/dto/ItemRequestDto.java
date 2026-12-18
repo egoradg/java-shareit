@@ -6,6 +6,7 @@ import lombok.Data;
 import ru.practicum.shareit.user.User;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * TODO Sprint add-item-requests.
@@ -20,4 +21,6 @@ public class ItemRequestDto {
     private User requestor;
 
     private LocalDateTime created;
+
+    private List<RequestAnswer> items;
 }

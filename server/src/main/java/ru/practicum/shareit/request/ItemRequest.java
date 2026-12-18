@@ -21,7 +21,7 @@ public class ItemRequest {
 
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     private User requestor;
 
     private LocalDateTime created;

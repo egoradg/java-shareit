@@ -20,4 +20,8 @@ public interface ItemService {
     void deleteItem(Long id);
 
     CommentDto addNewComment( Long userId, Long itemId, CommentDto comment);
+
+    List<Item> findAllByRequestIdInAndAvailableOrderByCreatedDesc(List<Long> requestsIds, boolean b);
+
+    List<Item> findByRequestIdAndAvailableOrderByCreatedDesc(long requestId, boolean b);
 }

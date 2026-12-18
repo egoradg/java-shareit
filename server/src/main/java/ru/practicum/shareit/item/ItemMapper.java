@@ -35,7 +35,7 @@ public class ItemMapper {
                 item.getDescription(),
                 item.getAvailable(),
                 UserMapper.toUserDto(item.getOwner()),
-                request != null ? ItemRequestMapper.toItemRequestDto(request) : null,
+                request != null ? ItemRequestMapper.toItemRequestDto(request, null) : null,
                 comments
         );
         if (bookings == null || bookings.isEmpty())

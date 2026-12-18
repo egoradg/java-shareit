@@ -11,8 +11,6 @@ import ru.practicum.shareit.client.BaseClient;
 import ru.practicum.shareit.itemrequest.dto.CreateRequestDto;
 import ru.practicum.shareit.itemrequest.dto.UpdateRequestDto;
 
-import java.util.Map;
-
 @Service
 public class ItemRequestClient extends BaseClient {
     private static final String API_PREFIX = "/requests";

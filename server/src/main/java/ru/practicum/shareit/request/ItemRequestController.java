@@ -1,11 +1,8 @@
 package ru.practicum.shareit.request;
 
-import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.ValidationGroups;
 import ru.practicum.shareit.request.dto.ItemRequestDto;
 
 import java.util.List;
@@ -20,32 +17,35 @@ public class ItemRequestController {
 
     private final ItemRequestService service;
 
-    @GetMapping
+    @GetMapping("/all")
     public List<ItemRequestDto> getAllRequests() {
         return service.getAllRequests();
     }
 
     @GetMapping("/{requestId}")
-    public ItemRequestDto getRequestById(@PathVariable @Positive Long requestId) {
+    public ItemRequestDto getRequestById(@PathVariable Long requestId) {
         return service.getRequestById(requestId);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ItemRequestDto createRequest(
-            @RequestBody @Validated(ValidationGroups.CreateGroup.class) ItemRequestDto newRequest) {
+            @RequestHeader("X-Sharer-User-Id") Long userId,
+            @RequestBody ItemRequestDto newRequest) {
         return service.create(newRequest);
     }
 
     @PatchMapping("/{requestId}")
     public ItemRequestDto updateRequest(
-            @PathVariable @Positive Long requestId,
-            @RequestBody @Validated(ValidationGroups.UpdateGroup.class) ItemRequestDto newRequest) {
+            @RequestHeader("X-Sharer-User-Id") Long userId,
+            @PathVariable Long requestId,
+            @RequestBody ItemRequestDto newRequest) {
         return service.updateRequest(requestId, newRequest);
     }
 
     @DeleteMapping("/{requestId}")
-    public void deleteRequest(@PathVariable @Positive Long requestId) {
+    public void deleteRequest(@RequestHeader("X-Sharer-User-Id") Long userId,
+                              @PathVariable Long requestId) {
         service.delete(requestId);
     }
 }

@@ -28,9 +28,9 @@ class ItemRequestDtoJsonTest {
     @Test
     void testFromJson() throws Exception {
         String content = """
-                {
+                 {
                   "description": "Нужна дрель для ремонта"
-                }
+                 }
                 """;
 
         ItemRequestDto dto = json.parseObject(content);

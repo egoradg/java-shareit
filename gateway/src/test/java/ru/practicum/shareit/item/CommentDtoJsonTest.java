@@ -29,9 +29,9 @@ class CommentDtoJsonTest {
     @Test
     void testFromJson() throws Exception {
         String content = """
-                {
+                 {
                   "text": "Отличная вещь, всем рекомендую"
-                }
+                 }
                 """;
 
         CommentDto dto = json.parseObject(content);

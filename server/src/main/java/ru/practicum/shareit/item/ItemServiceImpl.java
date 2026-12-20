@@ -163,14 +163,4 @@ public class ItemServiceImpl implements ItemService {
         log.info("Оставлен комментарий: " + createdComment);
         return CommentMapper.toCommentDto(createdComment);
     }
-
-    @Override
-    public List<Item> findAllByRequestIdInAndAvailableOrderByCreatedDesc(List<Long> requestsIds, boolean b) {
-        return repo.findAllByRequestIdInAndAvailable(requestsIds, b);
-    }
-
-    @Override
-    public List<Item> findByRequestIdAndAvailableOrderByCreatedDesc(long requestId, boolean b) {
-        return repo.findByRequestId(requestId);
-    }
 }

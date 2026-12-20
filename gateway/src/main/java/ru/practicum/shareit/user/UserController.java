@@ -1,6 +1,5 @@
 package ru.practicum.shareit.user;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
@@ -9,8 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.user.dto.UserCreateDto;
-import ru.practicum.shareit.user.dto.UserUpdateDto;
+import ru.practicum.shareit.ValidationGroups;
+import ru.practicum.shareit.user.dto.UserDto;
 
 @RestController
 @RequestMapping(path = "/users")
@@ -36,7 +35,7 @@ public class UserController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Object> addNewUser(
-            @RequestBody @NotNull @Valid UserCreateDto newUser) {
+            @RequestBody @NotNull @Validated(ValidationGroups.CreateGroup.class) UserDto newUser) {
         log.info("Create user {}", newUser);
         return client.createUser(newUser);
     }
@@ -44,7 +43,7 @@ public class UserController {
     @PatchMapping("/{userId}")
     public ResponseEntity<Object> updateUser(
             @PathVariable @NotNull @Positive Long userId,
-            @RequestBody @NotNull @Valid UserUpdateDto newUser) {
+            @RequestBody @NotNull @Validated(ValidationGroups.UpdateGroup.class) UserDto newUser) {
         log.info("Update user {}, {}", userId, newUser);
         return client.updateUser(userId, newUser);
     }

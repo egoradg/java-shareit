@@ -1,6 +1,6 @@
-package ru.practicum.shareit.request;
+package ru.practicum.shareit.itemrequest;
 
-import ru.practicum.shareit.request.dto.ItemRequestDto;
+import ru.practicum.shareit.itemrequest.dto.ItemRequestDto;
 
 import java.util.List;
 

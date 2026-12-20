@@ -1,4 +1,4 @@
-package ru.practicum.shareit.request;
+package ru.practicum.shareit.itemrequest;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -6,9 +6,8 @@ import org.springframework.stereotype.Service;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.Item;
 import ru.practicum.shareit.item.ItemRepository;
-import ru.practicum.shareit.item.ItemService;
-import ru.practicum.shareit.request.dto.ItemRequestDto;
-import ru.practicum.shareit.request.dto.RequestAnswer;
+import ru.practicum.shareit.itemrequest.dto.ItemRequestDto;
+import ru.practicum.shareit.itemrequest.dto.RequestAnswer;
 import ru.practicum.shareit.user.User;
 import ru.practicum.shareit.user.UserMapper;
 import ru.practicum.shareit.user.UserService;
@@ -31,13 +30,10 @@ public class ItemRequestServiceImpl implements ItemRequestService {
     public ItemRequestDto getRequestById(long requestId) {
         ItemRequest request = findItemById(requestId);
 
-        List<RequestAnswer> answers = itemService.findByRequestIdAndAvailable(requestId, true)
+        List<RequestAnswer> answers = itemService.findByRequestId(requestId)
                 .stream()
                 .map(RequestAnswer::fromItem)
                 .toList();
-        System.out.println("-".repeat(20));
-        System.out.println(answers);
-        System.out.println("-".repeat(20));
 
         return ItemRequestMapper.toItemRequestDto(request, answers);
     }

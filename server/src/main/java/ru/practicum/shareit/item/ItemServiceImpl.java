@@ -6,16 +6,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.practicum.shareit.booking.Booking;
 import ru.practicum.shareit.booking.BookingRepository;
-import ru.practicum.shareit.booking.BookingStatus;
+import ru.practicum.shareit.booking.dto.BookingStatus;
 import ru.practicum.shareit.exception.BadArgumentException;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.dto.CommentDto;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.dto.RequestItemDto;
-import ru.practicum.shareit.request.ItemRequest;
-import ru.practicum.shareit.request.ItemRequestMapper;
-import ru.practicum.shareit.request.ItemRequestService;
-import ru.practicum.shareit.request.RequestRepository;
+import ru.practicum.shareit.itemrequest.ItemRequest;
+import ru.practicum.shareit.itemrequest.ItemRequestMapper;
+import ru.practicum.shareit.itemrequest.ItemRequestService;
 import ru.practicum.shareit.user.User;
 import ru.practicum.shareit.user.UserMapper;
 import ru.practicum.shareit.user.UserService;
@@ -172,6 +171,6 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public List<Item> findByRequestIdAndAvailableOrderByCreatedDesc(long requestId, boolean b) {
-        return repo.findByRequestIdAndAvailable(requestId, b);
+        return repo.findByRequestId(requestId);
     }
 }

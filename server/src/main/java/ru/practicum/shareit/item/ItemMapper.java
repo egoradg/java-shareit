@@ -5,9 +5,9 @@ import ru.practicum.shareit.booking.BookingMapper;
 import ru.practicum.shareit.item.dto.CommentDto;
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.dto.RequestItemDto;
-import ru.practicum.shareit.request.ItemRequest;
-import ru.practicum.shareit.request.ItemRequestMapper;
-import ru.practicum.shareit.request.dto.ItemRequestDto;
+import ru.practicum.shareit.itemrequest.ItemRequest;
+import ru.practicum.shareit.itemrequest.ItemRequestMapper;
+import ru.practicum.shareit.itemrequest.dto.ItemRequestDto;
 import ru.practicum.shareit.user.UserMapper;
 
 import java.time.LocalDateTime;

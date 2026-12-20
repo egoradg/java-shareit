@@ -20,7 +20,7 @@ public class CommentMapper {
         dto.setText(comment.getText());
         dto.setItem(comment.getItem());
         dto.setAuthorName(comment.getAuthor().getName());
-        dto.setCreated(dto.getCreated());
+        dto.setCreated(comment.getCreated());
         return dto;
     }
 }

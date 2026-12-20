@@ -20,5 +20,5 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     List<Item> findAllByRequestIdInAndAvailable(List<Long> requestsIds, boolean b);
 
-    List<Item> findByRequestIdAndAvailable(long requestId, boolean b);
+    List<Item> findByRequestId(long requestId);
 }

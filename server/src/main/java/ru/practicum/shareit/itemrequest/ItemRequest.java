@@ -1,4 +1,4 @@
-package ru.practicum.shareit.request;
+package ru.practicum.shareit.itemrequest;
 
 import jakarta.persistence.*;
 import lombok.*;

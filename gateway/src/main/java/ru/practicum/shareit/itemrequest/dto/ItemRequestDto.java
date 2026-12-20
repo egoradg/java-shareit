@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class CreateRequestDto {
+public class ItemRequestDto {
     @NotBlank
     private String description;
 }

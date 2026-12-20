@@ -8,8 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.shareit.itemrequest.dto.CreateRequestDto;
-import ru.practicum.shareit.itemrequest.dto.UpdateRequestDto;
+import ru.practicum.shareit.itemrequest.dto.ItemRequestDto;
 
 @RestController
 @RequestMapping(path = "/requests")
@@ -45,7 +44,7 @@ public class ItemRequestController {
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Object> createRequest(
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId,
-            @RequestBody @Valid CreateRequestDto dto) {
+            @RequestBody @Valid ItemRequestDto dto) {
         log.info("Create request {}, userId={}", dto, userId);
         return client.createRequest(userId, dto);
     }
@@ -54,7 +53,7 @@ public class ItemRequestController {
     public ResponseEntity<Object> updateRequest(
             @RequestHeader("X-Sharer-User-Id") @Positive Long userId,
             @PathVariable @Positive Long requestId,
-            @RequestBody @Valid UpdateRequestDto dto) {
+            @RequestBody @Valid ItemRequestDto dto) {
         log.info("Update request {}, userId={}", requestId, userId);
         return client.updateRequest(userId, requestId, dto);
     }

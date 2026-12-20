@@ -1,6 +1,7 @@
 package ru.practicum.shareit.booking;
 
 import org.springframework.stereotype.Repository;
+import ru.practicum.shareit.booking.dto.BookingStatus;
 import ru.practicum.shareit.exception.NotFoundException;
 
 import java.util.ArrayList;

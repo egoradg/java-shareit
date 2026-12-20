@@ -1,26 +1,22 @@
-package ru.practicum.shareit.request.dto;
-
+package ru.practicum.shareit.itemrequest;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import ru.practicum.shareit.user.User;
+import ru.practicum.shareit.Id;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * TODO Sprint add-item-requests.
- */
 @Data
 @AllArgsConstructor
-public class ItemRequestDto {
+public class RequestResponseDto {
     private long id;
 
     private String description;
 
-    private User requestor;
+    private Id requestor;
 
     private LocalDateTime created;
 
-    private List<RequestAnswer> items;
+    private List<Id> items;
 }

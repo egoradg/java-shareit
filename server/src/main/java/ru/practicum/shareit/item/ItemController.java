@@ -37,6 +37,7 @@ public class ItemController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public ItemDto addItem(
             @RequestBody RequestItemDto item,
             @RequestHeader("X-Sharer-User-Id") Long userId) {

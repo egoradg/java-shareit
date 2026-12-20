@@ -34,7 +34,14 @@ class RequestItemDtoJsonTest {
 
     @Test
     void testFromJson() throws Exception {
-        String content = "{\"name\": \"Дрель\", \"description\": \"Аккумуляторная дрель\", \"available\": true, \"requestId\": 5}";
+        String content = """
+                 {
+                  "name": "Дрель",
+                  "description": "Аккумуляторная дрель",
+                  "available": true,
+                  "requestId": 5
+                 }
+                """;
 
         RequestItemDto dto = json.parseObject(content);
 

@@ -28,7 +28,13 @@ class UserDtoJsonTest {
 
     @Test
     void testFromJson() throws Exception {
-        String content = "{\"id\": 1, \"name\": \"Иван Иванов\", \"email\": \"ivan@example.com\"}";
+        String content = """
+                 {
+                  "id": 1,
+                  "name": "Иван Иванов",
+                  "email": "ivan@example.com"
+                 }
+                """;
 
         UserDto dto = json.parseObject(content);
 

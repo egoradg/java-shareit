@@ -35,13 +35,7 @@ class BookItemRequestDtoJsonTest {
 
     @Test
     void testFromJson() throws Exception {
-        String content = """
-                 {
-                  "itemId": 1,
-                  "start": "2024-01-10T10:00:00",
-                  "end": "2024-01-20T12:00:00"
-                 }
-                """;
+        String content = "{\"itemId\": 1, \"start\": \"2024-01-10T10:00:00\", \"end\": \"2024-01-20T12:00:00\"}";
 
         BookItemRequestDto dto = json.parseObject(content);
 

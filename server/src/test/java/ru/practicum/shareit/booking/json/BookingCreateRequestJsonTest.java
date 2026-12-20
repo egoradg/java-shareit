@@ -18,13 +18,7 @@ class BookingCreateRequestJsonTest {
 
     @Test
     void testFromJson() throws Exception {
-        String content = """
-                {
-                  "start": "2024-01-10T10:00:00",
-                  "end": "2024-01-20T12:00:00",
-                  "itemId": 1
-                }
-                """;
+        String content = "{\"start\": \"2024-01-10T10:00:00\", \"end\": \"2024-01-20T12:00:00\", \"itemId\": 1}";
 
         BookingCreateRequest dto = json.parseObject(content);
 

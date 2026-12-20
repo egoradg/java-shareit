@@ -177,7 +177,7 @@ class ItemControllerTest {
 
     @Test
     void updateItem() throws Exception {
-        when(itemService.updateItem( Mockito.any(RequestItemDto.class), Mockito.anyLong(),Mockito.anyLong()))
+        when(itemService.updateItem(Mockito.any(RequestItemDto.class), Mockito.anyLong(), Mockito.anyLong()))
                 .thenReturn(itemResponseDto);
 
         mvc.perform(patch("/items/{itemId}", itemId)

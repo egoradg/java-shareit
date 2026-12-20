@@ -82,7 +82,7 @@ class BookingControllerTest {
                 .thenReturn(List.of(bookingResponseDto));
 
         mvc.perform(get("/bookings")
-                        .header("X-Sharer-User-Id",  userId)
+                        .header("X-Sharer-User-Id", userId)
                         .characterEncoding(StandardCharsets.UTF_8)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())

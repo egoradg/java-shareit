@@ -9,7 +9,7 @@ public class RequestAnswer {
     private String name;
     private long ownerId;
 
-    public static RequestAnswer fromItem(Item item){
+    public static RequestAnswer fromItem(Item item) {
         RequestAnswer answer = new RequestAnswer();
         answer.setId(item.getId());
         answer.setName(item.getName());

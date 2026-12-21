@@ -10,7 +10,7 @@ public interface ItemRequestService {
 
     List<ItemRequestDto> getAllRequests();
 
-    List<ItemRequestDto> getUserRequests(Long UserId);
+    List<ItemRequestDto> getUserRequests(Long userId);
 
     ItemRequestDto create(Long userId, ItemRequestDto itemRequestDto);
 

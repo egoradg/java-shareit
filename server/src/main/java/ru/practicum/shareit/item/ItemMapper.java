@@ -64,8 +64,6 @@ public class ItemMapper {
         item.setName(itemDto.getName());
         item.setDescription(itemDto.getDescription());
         item.setAvailable(itemDto.getAvailable());
-        //item.setOwner(UserMapper.toUser(itemDto.getOwner()));
-        //item.setRequest(ItemRequestMapper.toItemRequest(itemDto.getRequest()));
         return item;
     }
 }

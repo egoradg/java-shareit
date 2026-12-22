@@ -18,7 +18,7 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
             """)
     List<Item> findByText(@Param("text") String text);
 
-    List<Item> findAllByRequestIdInAndAvailable(List<Long> requestsIds, boolean b);
+    List<Item> findAllByRequestIdIn(List<Long> requestsIds);
 
     List<Item> findByRequestId(long requestId);
 }

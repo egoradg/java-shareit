@@ -127,7 +127,7 @@ class ItemRequestServiceTest {
                 .thenReturn(userDto);
         when(repo.findAllByRequestorIdOrderByCreatedDesc(anyLong()))
                 .thenReturn(List.of(request));
-        when(itemRepository.findAllByRequestIdInAndAvailable(anyList(), anyBoolean()))
+        when(itemRepository.findAllByRequestIdIn(anyList()))
                 .thenReturn(List.of(item));
 
         List<ItemRequestDto> result = service.getUserRequests(userDto.getId());
@@ -141,7 +141,7 @@ class ItemRequestServiceTest {
         verify(userService, times(1)).findById(userDto.getId());
         verify(repo, times(1)).findAllByRequestorIdOrderByCreatedDesc(userDto.getId());
         verify(itemRepository, times(1))
-                .findAllByRequestIdInAndAvailable(anyList(), eq(true));
+                .findAllByRequestIdIn(anyList());
     }
 
     @Test
@@ -154,7 +154,7 @@ class ItemRequestServiceTest {
 
         verify(userService, times(1)).findById(userDto.getId());
         verify(repo, never()).findAllByRequestorIdOrderByCreatedDesc(anyLong());
-        verify(itemRepository, never()).findAllByRequestIdInAndAvailable(anyList(), anyBoolean());
+        verify(itemRepository, never()).findAllByRequestIdIn(anyList());
     }
 
     @Test
@@ -163,7 +163,7 @@ class ItemRequestServiceTest {
                 .thenReturn(userDto);
         when(repo.findAllByRequestorIdOrderByCreatedDesc(anyLong()))
                 .thenReturn(List.of(request));
-        when(itemRepository.findAllByRequestIdInAndAvailable(anyList(), anyBoolean()))
+        when(itemRepository.findAllByRequestIdIn(anyList()))
                 .thenReturn(List.of());
 
         List<ItemRequestDto> result = service.getUserRequests(userDto.getId());
@@ -175,7 +175,7 @@ class ItemRequestServiceTest {
         verify(userService, times(1)).findById(userDto.getId());
         verify(repo, times(1)).findAllByRequestorIdOrderByCreatedDesc(userDto.getId());
         verify(itemRepository, times(1))
-                .findAllByRequestIdInAndAvailable(anyList(), eq(true));
+                .findAllByRequestIdIn(anyList());
     }
 
     @Test

@@ -55,7 +55,7 @@ public class ItemRequestServiceImpl implements ItemRequestService {
         List<Long> requestsIds = usersRequests.stream().map(ItemRequest::getId).toList();
 
         List<Item> items =
-                itemService.findAllByRequestIdInAndAvailable(requestsIds, true);
+                itemService.findAllByRequestIdIn(requestsIds);
         Map<Long, List<Item>> requestsWithAnswers = items.stream()
                 .collect(Collectors.groupingBy(item -> item.getRequest().getId()));
 

@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class BookItemRequestDto {
     @NotNull
-    private long itemId;
+    private Long itemId;
 
     @NotNull
 	/*@FutureOrPresent(если оставить аннотацию то иногда тест в postgres на создание комментария не проходит в момент

@@ -89,7 +89,6 @@ public class ItemRequestServiceImpl implements ItemRequestService {
 
         if (newRequest.getDescription() != null && !newRequest.getDescription().isBlank()) {
             request.setDescription(newRequest.getDescription());
-            request.setCreated(LocalDateTime.now());
         }
 
         ItemRequest updatedRequest = repo.save(request);

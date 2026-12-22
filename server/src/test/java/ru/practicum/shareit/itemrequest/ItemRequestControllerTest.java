@@ -72,7 +72,7 @@ class ItemRequestControllerTest {
 
     @Test
     void getAllRequests() throws Exception {
-        when(service.getAllRequests())
+        when(service.getAllRequests(Mockito.anyLong()))
                 .thenReturn(List.of(responseDto));
 
         mvc.perform(get("/requests/all")

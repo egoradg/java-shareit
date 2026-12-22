@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ru.practicum.shareit.exception.NotFoundException;
 import ru.practicum.shareit.item.Item;
@@ -107,17 +108,17 @@ class ItemRequestServiceTest {
 
     @Test
     void getAllRequests() {
-        when(repo.findAllByOrderByCreatedDesc())
+        when(repo.findAllByRequestorIdNotInOrderByCreatedDesc(Mockito.anyList()))
                 .thenReturn(List.of(request));
 
-        List<ItemRequestDto> result = service.getAllRequests();
+        List<ItemRequestDto> result = service.getAllRequests(user.getId());
 
         assertThat(result.size(), is(1));
         assertThat(result.getFirst().getId(), is(requestDto.getId()));
         assertThat(result.getFirst().getDescription(), is(requestDto.getDescription()));
         assertThat(result.getFirst().getItems(), is(nullValue()));
 
-        verify(repo, times(1)).findAllByOrderByCreatedDesc();
+        verify(repo, times(1)).findAllByRequestorIdNotInOrderByCreatedDesc(List.of(user.getId()));
     }
 
     @Test

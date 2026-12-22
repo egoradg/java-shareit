@@ -8,7 +8,7 @@ public interface ItemRequestService {
 
     ItemRequestDto getRequestById(long requestId);
 
-    List<ItemRequestDto> getAllRequests();
+    List<ItemRequestDto> getAllRequests(Long userId);
 
     List<ItemRequestDto> getUserRequests(Long userId);
 

@@ -69,7 +69,7 @@ class ItemRequestServiceImplTest {
         }
         em.flush();
 
-        List<ItemRequestDto> targetRequests = service.getAllRequests();
+        List<ItemRequestDto> targetRequests = service.getAllRequests(createdUser.getId() + 1);
 
         assertThat(targetRequests, hasSize(sourceRequests.size()));
         for (ItemRequestDto sourceRequest : sourceRequests) {

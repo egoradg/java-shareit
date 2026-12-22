@@ -18,8 +18,8 @@ public class ItemRequestController {
     private final ItemRequestService service;
 
     @GetMapping("/all")
-    public List<ItemRequestDto> getAllRequests() {
-        return service.getAllRequests();
+    public List<ItemRequestDto> getAllRequests(@RequestHeader("X-Sharer-User-Id") Long userId) {
+        return service.getAllRequests(userId);
     }
 
     @GetMapping

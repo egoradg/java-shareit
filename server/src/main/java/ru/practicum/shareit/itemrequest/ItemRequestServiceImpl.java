@@ -39,8 +39,8 @@ public class ItemRequestServiceImpl implements ItemRequestService {
     }
 
     @Override
-    public List<ItemRequestDto> getAllRequests() {
-        return repo.findAllByOrderByCreatedDesc().stream()
+    public List<ItemRequestDto> getAllRequests(Long userId) {
+        return repo.findAllByRequestorIdNotInOrderByCreatedDesc(List.of(userId)).stream()
                 .map(request -> ItemRequestMapper.toItemRequestDto(request, null))
                 .toList();
     }
